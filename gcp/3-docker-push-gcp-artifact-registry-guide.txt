@@ -1,0 +1,52 @@
+# Tag for Hong Kong Artifact Registry
+docker tag santa-whatsapp-message asia-east2-docker.pkg.dev/PROJECT_ID/my-repo/santa-whatsapp-message:latest
+
+# Authenticate (note the region)
+# must install gcloud - https://docs.cloud.google.com/sdk/docs/install-sdk
+gcloud auth configure-docker asia-east2-docker.pkg.dev
+
+#Create the repo
+Go to GCP Console → Artifact Registry
+Click "Create Repository"
+
+Fill in:
+Name: my-repo (or whatsapp-repo)
+Format: Docker
+Location type: Region
+Region: asia-east2 (Hong Kong)
+Mode: Standard
+
+# Push
+docker push asia-east2-docker.pkg.dev/PROJECT_ID/my-repo/santa-whatsapp-message:latest
+
+
+Records:
+PS C:\...\Santa-WhatsApp-Message> docker tag santa-whatsapp-message asia-east2-docker.pkg.dev/PROJECT_ID/my-repo/santa-whatsapp-message:latest
+
+PS C:\...\Santa-WhatsApp-Message> docker image ls
+REPOSITORY                                                                    TAG                    IMAGE ID       CREATED          SIZE
+asia-east2-docker.pkg.dev/PROJECT_ID/my-repo/santa-whatsapp-message   latest                 45a9dc18deba   30 minutes ago   499MB
+santa-whatsapp-message                                                        latest                 45a9dc18deba   30 minutes ago   499MB
+
+PS C:\...\Santa-WhatsApp-Message> gcloud auth configure-docker asia-east2-docker.pkg.dev
+Adding credentials for: asia-east2-docker.pkg.dev
+After update, the following will be written to your Docker config file located at [C:\Users\UserName\.docker\config.json]:
+ {
+  "credHelpers": {
+    "asia-east2-docker.pkg.dev": "gcloud"
+  }
+}
+
+Do you want to continue (Y/n)?  Y
+Docker configuration file updated.
+
+PS C:\...\Santa-WhatsApp-Message> docker push asia-east2-docker.pkg.dev/PROJECT_ID/my-repo/santa-whatsapp-message:latest
+The push refers to repository [asia-east2-docker.pkg.dev/PROJECT_ID/my-repo/santa-whatsapp-message]
+6b44b20a6098: Pushed
+aad1d7aaca71: Pushed
+db1688142012: Pushed
+d03939930dac: Pushed
+35c0b8fb11b1: Pushed
+d7ef4463791e: Pushed
+e8bce0aabd68: Pushed
+latest: digest: sha256:316c6b7d710a59f6bf91f05f171091e69d0a12d3191da30bd73c7e565cfb6656 size: 1787

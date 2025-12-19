@@ -1,0 +1,5 @@
+gcloud run deploy santa-whatsapp-service `
+  --image=asia-east2-docker.pkg.dev/PROJECT_ID/my-repo/santa-whatsapp-message:latest `
+  --region=asia-east2 `
+  --allow-unauthenticated `
+  --set-env-vars="TWILIO_ACCOUNT_SID=,TWILIO_AUTH_TOKEN=,SPRING_PROFILES_ACTIVE=prod"

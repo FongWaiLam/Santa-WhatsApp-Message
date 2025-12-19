@@ -1,0 +1,52 @@
+docker build -t santa-whatsapp-message . --no-cache
+
+# -v host → container mapping
+docker run -p 8080:8080 `
+           -v C:/Users/UserName/Documents/Tutorials/Santa-WhatsApp-Message/gcp/PROJECT_ID-feac88150e95.json:/app/gcp-key.json:ro `
+           -e TWILIO_ACCOUNT_SID= `
+           -e TWILIO_AUTH_TOKEN= `
+           -e GOOGLE_APPLICATION_CREDENTIALS=/app/gcp-key.json `
+           -e SPRING_PROFILES_ACTIVE=prod `
+           santa-whatsapp-message
+
+
+PS C:\...\Santa-WhatsApp-Message> docker build -t santa-whatsapp-message . --no-cache
+[+] Building 62.2s (14/14) FINISHED                                                                                                                                                                                  docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                                                                           0.0s
+ => => transferring dockerfile: 625B                                                                                                                                                                                           0.0s
+ => [internal] load metadata for docker.io/library/eclipse-temurin:17                                                                                                                                                          3.4s
+ => [internal] load metadata for docker.io/library/maven:3.8-openjdk-17-slim                                                                                                                                                   2.2s
+ => [internal] load .dockerignore                                                                                                                                                                                              0.0s
+ => => transferring context: 2B                                                                                                                                                                                                0.0s
+ => CACHED [build 1/5] FROM docker.io/library/maven:3.8-openjdk-17-slim@sha256:502e781d39f0b40fbd02eb23f5b7663618b76ba52034da218c64e92f6c5647be                                                                                0.0s
+ => [stage-1 1/3] FROM docker.io/library/eclipse-temurin:17@sha256:7995efb7f9276fc16433aa8e2856a06082cd09f7f6603579db2534937ccc6778                                                                                           19.8s
+ => => resolve docker.io/library/eclipse-temurin:17@sha256:7995efb7f9276fc16433aa8e2856a06082cd09f7f6603579db2534937ccc6778                                                                                                    0.0s
+ => => sha256:7bcd719950407380e7acd15b53b228673c82289a7d8c765cbdb0c89a75f17a12 1.94kB / 1.94kB                                                                                                                                 0.0s
+ => => sha256:fd886c540a4a7c9593472e335384d76aeb43e52dfe5a17c96cdf3a8689187f81 6.48kB / 6.48kB                                                                                                                                 0.0s
+ => => sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188 29.72MB / 29.72MB                                                                                                                               6.0s
+ => => sha256:077c4ca28173a06771936e7d2dd6254602c0fa1edee45debed984b4b382915de 22.96MB / 22.96MB                                                                                                                               5.7s
+ => => sha256:b88b6ae1b108522b13f2cdc7912b1e5784e2a63268ea6d6d967b4e562b803b6f 144.85MB / 144.85MB                                                                                                                            18.0s
+ => => sha256:7995efb7f9276fc16433aa8e2856a06082cd09f7f6603579db2534937ccc6778 8.49kB / 8.49kB                                                                                                                                 0.0s
+ => => sha256:67cf99ea3a756f77f1989a181feed90c517d46369d9430b6d37e86797f650a47 159B / 159B                                                                                                                                     6.2s
+ => => extracting sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188                                                                                                                                      1.1s
+ => => sha256:02d80376fd82870628b01ae6f01bd27552bc9aa3a4cd5be88515f79fe298a87a 2.28kB / 2.28kB                                                                                                                                 6.5s
+ => => extracting sha256:077c4ca28173a06771936e7d2dd6254602c0fa1edee45debed984b4b382915de                                                                                                                                      0.8s
+ => => extracting sha256:b88b6ae1b108522b13f2cdc7912b1e5784e2a63268ea6d6d967b4e562b803b6f                                                                                                                                      1.7s
+ => => extracting sha256:67cf99ea3a756f77f1989a181feed90c517d46369d9430b6d37e86797f650a47                                                                                                                                      0.0s
+ => => extracting sha256:02d80376fd82870628b01ae6f01bd27552bc9aa3a4cd5be88515f79fe298a87a                                                                                                                                      0.0s
+ => [build 2/5] WORKDIR /app                                                                                                                                                                                                   0.1s
+ => [internal] load build context                                                                                                                                                                                              0.0s
+ => => transferring context: 42.71kB                                                                                                                                                                                           0.0s
+ => [build 3/5] COPY pom.xml .                                                                                                                                                                                                 0.0s
+ => [build 4/5] COPY src ./src                                                                                                                                                                                                 0.0s
+ => [build 5/5] RUN mvn clean package -DskipTests                                                                                                                                                                             58.2s
+ => [stage-1 2/3] WORKDIR /app                                                                                                                                                                                                 0.5s
+ => [stage-1 3/3] COPY --from=build /app/target/*.jar app.jar                                                                                                                                                                  0.1s
+ => exporting to image                                                                                                                                                                                                         0.1s
+ => => exporting layers                                                                                                                                                                                                        0.1s
+ => => writing image sha256:45a9dc18deba7661468523fc53ad057fece5aeb7a8219be720eb65ae2e372e1a                                                                                                                                   0.0s
+ => => naming to docker.io/library/santa-whatsapp-message
+
+ PS C:\...\Santa-WhatsApp-Message> docker image ls
+ REPOSITORY                                          TAG                    IMAGE ID       CREATED              SIZE
+ santa-whatsapp-message                              latest                 45a9dc18deba   About a minute ago   499MB

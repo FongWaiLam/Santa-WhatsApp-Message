@@ -1,0 +1,38 @@
+Using ADC on Cloud Run
+What you need
+
+Your existing dependency:
+
+<dependency>
+    <groupId>com.google.cloud</groupId>
+    <artifactId>google-cloud-storage</artifactId>
+    <version>2.27.1</version>
+</dependency>
+
+
+Proper IAM roles on the Cloud Run service account
+IAM roles required
+Grant the Cloud Run service account:
+roles/storage.objectAdmin
+
+
+Java code (this is ALL you need)
+import com.google.cloud.storage.Storage;
+import com.google.cloud.storage.StorageOptions;
+Storage storage = StorageOptions.getDefaultInstance().getService();
+
+No:
+
+credentials file
+JSON loading
+env vars
+config files
+
+Why this works
+
+On Cloud Run:
+
+Google injects a metadata server
+StorageOptions.getDefaultInstance() automatically fetches credentials
+Tokens rotate automatically
+No secrets are stored anywhere
